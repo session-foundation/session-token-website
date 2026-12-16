@@ -5,6 +5,7 @@ import '@/styles/Reset.sass';
 
 import '@/styles/Global.sass';
 
+import { Banner } from '@/components/Banner/Banner';
 import { SettingsProvider } from '@/components/Contexts/SettingsContext';
 import { PreviewBanner } from '@/components/preview/PreviewBanner';
 import PreviewProvider from '@/components/preview/PreviewProvider';
@@ -41,15 +42,15 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
 
   const isDraftMode = draft.isEnabled;
   const settings = await getSettings();
+  const fonts = `${AtypDisplay.variable} ${AtypText.variable} ${MonumentExtended.variable} font-atyp-text`;
 
   return (
     <OptionalPreviewProvider isDraftMode={isDraftMode}>
       {isDraftMode && isProduction() ? <PreviewBanner /> : null}
       {isProduction() ? null : <DevModalServer />}
       <SettingsProvider value={settings}>
-        <Container
-          className={`${AtypDisplay.variable} ${AtypText.variable} ${MonumentExtended.variable} font-atyp-text`}
-        >
+        <Banner className={fonts} />
+        <Container className={fonts}>
           <Header isDraftMode={isDraftMode} />
           <main className={'-mt-16'}>{children}</main>
           <Footer />
